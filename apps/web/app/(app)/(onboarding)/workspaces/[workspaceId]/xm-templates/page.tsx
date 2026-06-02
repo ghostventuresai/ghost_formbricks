@@ -3,7 +3,6 @@ import { getServerSession } from "next-auth";
 import Link from "next/link";
 import { AuthenticationError, ResourceNotFoundError } from "@formbricks/types/errors";
 import { XMTemplateList } from "@/app/(app)/(onboarding)/workspaces/[workspaceId]/xm-templates/components/XMTemplateList";
-import { getUser } from "@/lib/user/service";
 import { getUserWorkspaces, getWorkspace } from "@/lib/workspace/service";
 import { getTranslate } from "@/lingodotdev/server";
 import { authOptions } from "@/modules/auth/lib/authOptions";
@@ -25,11 +24,6 @@ const Page = async (props: XMTemplatePageProps) => {
     throw new AuthenticationError(t("common.not_authenticated"));
   }
 
-  const user = await getUser(session.user.id);
-  if (!user) {
-    throw new AuthenticationError(t("common.not_authenticated"));
-  }
-
   const workspace = await getWorkspace(params.workspaceId);
   if (!workspace) {
     throw new ResourceNotFoundError(t("common.workspace"), params.workspaceId);
@@ -40,7 +34,7 @@ const Page = async (props: XMTemplatePageProps) => {
   return (
     <div className="flex min-h-full min-w-full flex-col items-center justify-center gap-y-12">
       <Header title={t("workspace.xm-templates.headline")} />
-      <XMTemplateList workspace={workspace} user={user} workspaceId={params.workspaceId} />
+      <XMTemplateList workspaceId={params.workspaceId} />
       {workspaces.length >= 2 && (
         <Button
           className="absolute right-5 top-5 !mt-0 text-slate-500 hover:text-slate-700"

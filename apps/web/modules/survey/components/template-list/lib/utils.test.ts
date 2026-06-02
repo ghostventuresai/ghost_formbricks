@@ -14,6 +14,7 @@ vi.mock("@/lib/pollyfills/structuredClone", () => ({
 describe("Template utils", () => {
   test("replacePresetPlaceholders replaces workspace name in template with blocks", () => {
     const mockTemplate: TTemplate = {
+      id: "test-template",
       name: "Test Template",
       description: "Template description",
       preset: {

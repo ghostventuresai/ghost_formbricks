@@ -28,7 +28,6 @@ import { SurveyLoading } from "./survey-loading";
 
 interface SurveysListProps {
   workspace: ComponentProps<typeof TemplateContainerWithPreview>["workspace"];
-  userId: string;
   publicDomain: string;
   isReadOnly: boolean;
   surveysPerPage: number;
@@ -38,7 +37,6 @@ interface SurveysListProps {
 
 export const SurveysList = ({
   workspace,
-  userId,
   publicDomain,
   isReadOnly,
   surveysPerPage,
@@ -145,7 +143,6 @@ export const SurveysList = ({
   if (showTemplateEmptyState) {
     return (
       <TemplateContainerWithPreview
-        userId={userId}
         workspace={workspace}
         isTemplatePage={false}
         publicDomain={publicDomain}

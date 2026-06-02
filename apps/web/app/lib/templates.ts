@@ -20,6 +20,8 @@ import {
 import { buildSurvey, getDefaultSurveyPreset, hiddenFieldsDefault } from "@/app/lib/survey-builder";
 import { createI18nString } from "@/lib/i18n/utils";
 
+export const CUSTOM_SURVEY_TEMPLATE_ID = "custom";
+
 const cartAbandonmentSurvey = (t: TFunction): TTemplate => {
   const reusableElementIds = [createId(), createId(), createId()];
   const block8Id = createId(); // Pre-generate ID for Block 8 (referenced by Block 6 logic)
@@ -27,6 +29,7 @@ const cartAbandonmentSurvey = (t: TFunction): TTemplate => {
 
   return buildSurvey(
     {
+      id: "cart-abandonment",
       name: t("templates.card_abandonment_survey"),
       role: "productManager",
       industries: ["eCommerce"],
@@ -168,6 +171,7 @@ const siteAbandonmentSurvey = (t: TFunction): TTemplate => {
 
   return buildSurvey(
     {
+      id: "site-abandonment",
       name: t("templates.site_abandonment_survey"),
       role: "productManager",
       industries: ["eCommerce"],
@@ -306,6 +310,7 @@ const productMarketFitSuperhuman = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "product-market-fit-superhuman",
       name: t("templates.product_market_fit_superhuman"),
       role: "productManager",
       industries: ["saas"],
@@ -409,6 +414,7 @@ const onboardingSegmentation = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "onboarding-segmentation",
       name: t("templates.onboarding_segmentation"),
       role: "productManager",
       industries: ["saas"],
@@ -494,6 +500,7 @@ const churnSurvey = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "churn",
       name: t("templates.churn_survey"),
       role: "sales",
       industries: ["saas", "eCommerce", "other"],
@@ -618,6 +625,7 @@ const earnedAdvocacyScore = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "earned-advocacy-score",
       name: t("templates.earned_advocacy_score_name"),
       role: "customerSuccess",
       industries: ["saas", "eCommerce", "other"],
@@ -722,6 +730,7 @@ const usabilityScoreRatingSurvey = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "usability-score-rating",
       name: t("templates.usability_score_name"),
       role: "customerSuccess",
       industries: ["saas"],
@@ -905,6 +914,7 @@ const improveTrialConversion = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "improve-trial-conversion",
       name: t("templates.improve_trial_conversion_name"),
       role: "sales",
       industries: ["saas"],
@@ -1047,6 +1057,7 @@ const reviewPrompt = (t: TFunction): TTemplate => {
 
   return buildSurvey(
     {
+      id: "review-prompt",
       name: t("templates.review_prompt_name"),
       role: "marketing",
       industries: ["saas", "eCommerce", "other"],
@@ -1145,6 +1156,7 @@ const interviewPrompt = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "interview-prompt",
       name: t("templates.interview_prompt_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1184,6 +1196,7 @@ const improveActivationRate = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "improve-activation-rate",
       name: t("templates.improve_activation_rate_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1310,6 +1323,7 @@ const employeeSatisfaction = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "employee-satisfaction",
       name: t("templates.employee_satisfaction_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -1420,6 +1434,7 @@ const uncoverStrengthsAndWeaknesses = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "uncover-strengths-and-weaknesses",
       name: t("templates.uncover_strengths_and_weaknesses_name"),
       role: "productManager",
       industries: ["saas", "other"],
@@ -1491,6 +1506,7 @@ const productMarketFitShort = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "product-market-fit-short",
       name: t("templates.product_market_fit_short_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1540,6 +1556,7 @@ const marketAttribution = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "market-attribution",
       name: t("templates.market_attribution_name"),
       role: "marketing",
       industries: ["saas", "eCommerce"],
@@ -1579,6 +1596,7 @@ const changingSubscriptionExperience = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "changing-subscription-experience",
       name: t("templates.changing_subscription_experience_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1635,6 +1653,7 @@ const identifyCustomerGoals = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "identify-customer-goals",
       name: t("templates.identify_customer_goals_name"),
       role: "productManager",
       industries: ["saas", "other"],
@@ -1672,6 +1691,7 @@ const featureChaser = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "feature-chaser",
       name: t("templates.feature_chaser_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1724,6 +1744,7 @@ const fakeDoorFollowUp = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "fake-door-follow-up",
       name: t("templates.fake_door_follow_up_name"),
       role: "productManager",
       industries: ["saas", "eCommerce"],
@@ -1782,6 +1803,7 @@ const feedbackBox = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "feedback-box",
       name: t("templates.feedback_box_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1872,6 +1894,7 @@ const integrationSetupSurvey = (t: TFunction): TTemplate => {
 
   return buildSurvey(
     {
+      id: "integration-setup",
       name: t("templates.integration_setup_survey_name"),
       role: "productManager",
       industries: ["saas"],
@@ -1964,6 +1987,7 @@ const newIntegrationSurvey = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "new-integration",
       name: t("templates.new_integration_survey_name"),
       role: "productManager",
       industries: ["saas"],
@@ -2003,6 +2027,7 @@ const docsFeedback = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "docs-feedback",
       name: t("templates.docs_feedback_name"),
       role: "productManager",
       industries: ["saas"],
@@ -2060,6 +2085,7 @@ const nps = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "nps",
       name: t("templates.nps_name"),
       role: "customerSuccess",
       industries: ["saas", "eCommerce", "other"],
@@ -2102,6 +2128,7 @@ const customerSatisfactionScore = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "customer-satisfaction-score",
       name: t("templates.csat_name"),
       role: "customerSuccess",
       industries: ["saas", "eCommerce", "other"],
@@ -2316,6 +2343,7 @@ const collectFeedback = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "collect-feedback",
       name: t("templates.collect_feedback_name"),
       role: "productManager",
       industries: ["other", "eCommerce"],
@@ -2503,6 +2531,7 @@ const identifyUpsellOpportunities = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "identify-upsell-opportunities",
       name: t("templates.identify_upsell_opportunities_name"),
       role: "sales",
       industries: ["saas"],
@@ -2540,6 +2569,7 @@ const prioritizeFeatures = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "prioritize-features",
       name: t("templates.prioritize_features_name"),
       role: "productManager",
       industries: ["saas"],
@@ -2607,6 +2637,7 @@ const gaugeFeatureSatisfaction = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "gauge-feature-satisfaction",
       name: t("templates.gauge_feature_satisfaction_name"),
       role: "productManager",
       industries: ["saas"],
@@ -2652,6 +2683,7 @@ const marketSiteClarity = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "market-site-clarity",
       name: t("templates.market_site_clarity_name"),
       role: "marketing",
       industries: ["saas", "eCommerce", "other"],
@@ -2713,6 +2745,7 @@ const customerEffortScore = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "customer-effort-score",
       name: t("templates.customer_effort_score_name"),
       role: "productManager",
       industries: ["saas"],
@@ -2758,6 +2791,7 @@ const careerDevelopmentSurvey = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "career-development",
       name: t("templates.career_development_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -2876,6 +2910,7 @@ const professionalDevelopmentSurvey = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "professional-development",
       name: t("templates.professional_development_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -2987,6 +3022,7 @@ const rateCheckoutExperience = (t: TFunction): TTemplate => {
   const block3Id = createId(); // Pre-generate ID for Block 3 (referenced by Block 1 logic)
   return buildSurvey(
     {
+      id: "rate-checkout-experience",
       name: t("templates.rate_checkout_experience_name"),
       role: "productManager",
       industries: ["eCommerce"],
@@ -3082,6 +3118,7 @@ const measureSearchExperience = (t: TFunction): TTemplate => {
   const block3Id = createId(); // Pre-generate ID for Block 3 (referenced by Block 1 logic)
   return buildSurvey(
     {
+      id: "measure-search-experience",
       name: t("templates.measure_search_experience_name"),
       role: "productManager",
       industries: ["saas", "eCommerce"],
@@ -3177,6 +3214,7 @@ const evaluateContentQuality = (t: TFunction): TTemplate => {
   const block3Id = createId(); // Pre-generate ID for Block 3 (referenced by Block 1 logic)
   return buildSurvey(
     {
+      id: "evaluate-content-quality",
       name: t("templates.evaluate_content_quality_name"),
       role: "marketing",
       industries: ["other"],
@@ -3275,6 +3313,7 @@ const measureTaskAccomplishment = (t: TFunction): TTemplate => {
   const block5Id = createId();
   return buildSurvey(
     {
+      id: "measure-task-accomplishment",
       name: t("templates.measure_task_accomplishment_name"),
       role: "productManager",
       industries: ["saas"],
@@ -3492,6 +3531,7 @@ const identifySignUpBarriers = (t: TFunction): TTemplate => {
   const block9Id = createId();
   return buildSurvey(
     {
+      id: "identify-sign-up-barriers",
       name: t("templates.identify_sign_up_barriers_name"),
       role: "marketing",
       industries: ["saas", "eCommerce", "other"],
@@ -3693,6 +3733,7 @@ const buildProductRoadmap = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "build-product-roadmap",
       name: t("templates.build_product_roadmap_name"),
       role: "productManager",
       industries: ["saas"],
@@ -3742,6 +3783,7 @@ const understandPurchaseIntention = (t: TFunction): TTemplate => {
   const block3Id = createId();
   return buildSurvey(
     {
+      id: "understand-purchase-intention",
       name: t("templates.understand_purchase_intention_name"),
       role: "sales",
       industries: ["eCommerce"],
@@ -3818,6 +3860,7 @@ const improveNewsletterContent = (t: TFunction): TTemplate => {
   const block3Id = createId();
   return buildSurvey(
     {
+      id: "improve-newsletter-content",
       name: t("templates.improve_newsletter_content_name"),
       role: "marketing",
       industries: ["eCommerce", "saas", "other"],
@@ -3931,6 +3974,7 @@ const evaluateAProductIdea = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "evaluate-a-product-idea",
       name: t("templates.evaluate_a_product_idea_name"),
       role: "productManager",
       industries: ["saas", "other"],
@@ -4081,6 +4125,7 @@ const understandLowEngagement = (t: TFunction): TTemplate => {
   const block6Id = createId();
   return buildSurvey(
     {
+      id: "understand-low-engagement",
       name: t("templates.understand_low_engagement_name"),
       role: "productManager",
       industries: ["saas"],
@@ -4208,6 +4253,7 @@ const employeeWellBeing = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "employee-well-being",
       name: t("templates.employee_well_being_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -4281,6 +4327,7 @@ const longTermRetentionCheckIn = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "long-term-retention-check-in",
       name: t("templates.long_term_retention_check_in_name"),
       role: "peopleManager",
       industries: ["saas", "other"],
@@ -4443,6 +4490,7 @@ const professionalDevelopmentGrowth = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "professional-development-growth",
       name: t("templates.professional_development_growth_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -4516,6 +4564,7 @@ const recognitionAndReward = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "recognition-and-reward",
       name: t("templates.recognition_and_reward_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -4589,6 +4638,7 @@ const alignmentAndEngagement = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "alignment-and-engagement",
       name: t("templates.alignment_and_engagement_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -4661,6 +4711,7 @@ const supportiveWorkCulture = (t: TFunction): TTemplate => {
   const localSurvey = getDefaultSurveyPreset(t);
   return buildSurvey(
     {
+      id: "supportive-work-culture",
       name: t("templates.supportive_work_culture_survey_name"),
       role: "peopleManager",
       industries: ["saas", "eCommerce", "other"],
@@ -4784,6 +4835,7 @@ export const templates = (t: TFunction): TTemplate[] => [
 
 export const customSurveyTemplate = (t: TFunction): TTemplate => {
   return {
+    id: CUSTOM_SURVEY_TEMPLATE_ID,
     name: t("templates.custom_survey_name"),
     description: t("templates.custom_survey_description"),
     preset: {
@@ -4812,6 +4864,14 @@ export const customSurveyTemplate = (t: TFunction): TTemplate => {
       ],
     },
   };
+};
+
+export const getTemplateById = (templateId: string, t: TFunction): TTemplate | null => {
+  if (templateId === CUSTOM_SURVEY_TEMPLATE_ID) {
+    return customSurveyTemplate(t);
+  }
+
+  return templates(t).find((template) => template.id === templateId) ?? null;
 };
 
 export const previewSurvey = (workspaceName: string, t: TFunction): TSurvey => {
