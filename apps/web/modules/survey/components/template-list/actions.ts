@@ -7,7 +7,7 @@ import { ZSurveyType } from "@formbricks/types/surveys/types";
 import type { TTemplate } from "@formbricks/types/templates";
 import { getXMTemplateById } from "@/app/(app)/(onboarding)/workspaces/[workspaceId]/xm-templates/lib/xm-templates";
 import { createV3SurveyFromTrustedTemplate } from "@/app/api/v3/surveys/create";
-import { prepareV3SurveyCreateInput } from "@/app/api/v3/surveys/prepare";
+import { prepareV3TrustedTemplateSurveyCreateInput } from "@/app/api/v3/surveys/prepare";
 import { getDefaultSurveyPreset } from "@/app/lib/survey-builder";
 import { CUSTOM_SURVEY_TEMPLATE_ID, getTemplateById } from "@/app/lib/templates";
 import { DEFAULT_LOCALE } from "@/lib/constants";
@@ -99,7 +99,7 @@ export const createSurveyAction = authenticatedActionClient.inputSchema(ZCreateS
       surveyType: parsedInput.surveyType,
       defaultLanguage: locale,
     });
-    const preparation = prepareV3SurveyCreateInput(payload);
+    const preparation = prepareV3TrustedTemplateSurveyCreateInput(payload);
 
     if (!preparation.ok) {
       const firstInvalidParam = preparation.validation.invalidParams[0];
