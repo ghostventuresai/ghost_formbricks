@@ -1,24 +1,25 @@
 "use client";
 
-import { Workspace } from "@prisma/client";
+import type { Workspace } from "@prisma/client";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-import { TSurveyCreateInput, TSurveyType } from "@formbricks/types/surveys/types";
-import { TTemplate, TTemplateFilter, ZTemplateRole } from "@formbricks/types/templates";
+import type { TSurveyType } from "@formbricks/types/surveys/types";
+import { type TTemplate, type TTemplateFilter, ZTemplateRole } from "@formbricks/types/templates";
+import type { TUserLocale } from "@formbricks/types/user";
 import { ZWorkspaceConfigChannel, ZWorkspaceConfigIndustry } from "@formbricks/types/workspace";
-import { customSurveyTemplate, templates } from "@/app/lib/templates";
-import { getFormattedErrorMessage } from "@/lib/utils/helper";
-import { createSurveyAction } from "./actions";
+import { CUSTOM_SURVEY_TEMPLATE_ID, templates } from "@/app/lib/templates";
+import { getV3ApiErrorMessage } from "@/modules/api/lib/v3-client";
 import { StartFromScratchTemplate } from "./components/start-from-scratch-template";
 import { Template } from "./components/template";
 import { TemplateFilters } from "./components/template-filters";
+import { createSurveyFromTemplate } from "./lib/v3-template-client";
 
 interface TemplateListProps {
-  userId: string;
   workspaceId: string;
   workspace: Workspace;
+  defaultLanguage: TUserLocale;
   templateSearch?: string;
   showFilters?: boolean;
   onTemplateClick?: (template: TTemplate) => void;
@@ -26,14 +27,14 @@ interface TemplateListProps {
 }
 
 export const TemplateList = ({
-  userId,
   workspace,
   workspaceId,
+  defaultLanguage,
   showFilters = true,
   templateSearch,
   onTemplateClick = () => {},
   noPreview,
-}: TemplateListProps) => {
+}: Readonly<TemplateListProps>) => {
   const workspaceBasePath = `/workspaces/${workspace.id}`;
   const { t } = useTranslation();
   const router = useRouter();
@@ -54,23 +55,20 @@ export const TemplateList = ({
 
   const createSurvey = async (activeTemplate: TTemplate) => {
     setLoading(true);
-    const augmentedTemplate: TSurveyCreateInput = {
-      ...activeTemplate.preset,
-      type: surveyType,
-      createdBy: userId,
-    };
-    const isBlank = activeTemplate.name === customSurveyTemplate(t).name;
-    const createSurveyResponse = await createSurveyAction({
-      workspaceId: workspaceId,
-      surveyBody: augmentedTemplate,
-      createdFrom: isBlank ? "blank" : "template",
-    });
+    try {
+      const survey = await createSurveyFromTemplate({
+        workspaceId,
+        templateId: activeTemplate.id,
+        source: activeTemplate.id === CUSTOM_SURVEY_TEMPLATE_ID ? "custom" : "catalog",
+        surveyType,
+        defaultLanguage,
+      });
 
-    if (createSurveyResponse?.data) {
-      router.push(`${workspaceBasePath}/surveys/${createSurveyResponse.data.id}/edit`);
-    } else {
-      const errorMessage = getFormattedErrorMessage(createSurveyResponse);
-      toast.error(errorMessage);
+      router.push(`${workspaceBasePath}/surveys/${survey.id}/edit`);
+    } catch (error) {
+      toast.error(getV3ApiErrorMessage(error, t("common.something_went_wrong_please_try_again")));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -128,7 +126,7 @@ export const TemplateList = ({
           (template: TTemplate) => {
             return (
               <Template
-                key={template.name}
+                key={template.id}
                 template={template}
                 activeTemplate={activeTemplate}
                 setActiveTemplate={setActiveTemplate}

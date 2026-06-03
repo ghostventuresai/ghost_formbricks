@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/preact";
 import { TFunction } from "i18next";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { getXMSurveyDefault, getXMTemplates } from "./xm-templates";
+import { XM_TEMPLATE_IDS, getXMSurveyDefault, getXMTemplateById, getXMTemplates } from "./xm-templates";
 
 vi.mock("@formbricks/logger", () => ({
   logger: { error: vi.fn() },
@@ -18,6 +18,7 @@ describe("xm-templates", () => {
     const result = getXMSurveyDefault(tMock);
 
     expect(result).toEqual({
+      id: "xm-default",
       name: "",
       endings: expect.any(Array),
       blocks: [],
@@ -33,12 +34,30 @@ describe("xm-templates", () => {
     const result = getXMTemplates(tMock);
 
     expect(result).toHaveLength(6);
+    expect(result.map((template) => template.id)).toEqual(Object.values(XM_TEMPLATE_IDS));
     expect(result[0].name).toBe("templates.nps_survey_name");
     expect(result[1].name).toBe("templates.star_rating_survey_name");
     expect(result[2].name).toBe("templates.csat_survey_name");
     expect(result[3].name).toBe("templates.cess_survey_name");
     expect(result[4].name).toBe("templates.smileys_survey_name");
     expect(result[5].name).toBe("templates.enps_survey_name");
+  });
+
+  test("getXMTemplateById resolves templates by stable id", () => {
+    const tMock = vi.fn((key: string) => key) as unknown as TFunction;
+    const result = getXMTemplateById(XM_TEMPLATE_IDS.csat, tMock);
+
+    expect(result?.id).toBe(XM_TEMPLATE_IDS.csat);
+    expect(result?.name).toBe("templates.csat_survey_name");
+    expect(getXMTemplateById("missing-template", tMock)).toBeNull();
+  });
+
+  test("getXMTemplateById resolves the default template id", () => {
+    const tMock = vi.fn((key: string) => key) as unknown as TFunction;
+    const result = getXMTemplateById("xm-default", tMock);
+
+    expect(result?.id).toBe("xm-default");
+    expect(result?.blocks).toEqual([]);
   });
 
   test("getXMTemplates handles errors gracefully", async () => {

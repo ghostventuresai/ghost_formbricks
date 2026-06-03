@@ -32,6 +32,7 @@ const mockWorkspace: TWorkspace = {
   logo: null,
 };
 const mockTemplate: TXMTemplate = {
+  id: "xm-test",
   name: "$[workspaceName] Survey",
   blocks: [
     {

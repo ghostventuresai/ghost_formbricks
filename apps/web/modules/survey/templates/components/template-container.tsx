@@ -4,6 +4,7 @@ import type { Workspace } from "@prisma/client";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TTemplate } from "@formbricks/types/templates";
+import type { TUserLocale } from "@formbricks/types/user";
 import { customSurveyTemplate } from "@/app/lib/templates";
 import { TemplateList } from "@/modules/survey/components/template-list";
 import { MenuBar } from "@/modules/survey/templates/components/menu-bar";
@@ -13,17 +14,17 @@ import { getMinimalSurvey } from "../lib/minimal-survey";
 
 type TemplateContainerWithPreviewProps = {
   workspace: Workspace;
-  userId: string;
   isTemplatePage?: boolean;
   publicDomain: string;
+  defaultLanguage: TUserLocale;
 };
 
 export const TemplateContainerWithPreview = ({
   workspace,
-  userId,
   isTemplatePage = true,
   publicDomain,
-}: TemplateContainerWithPreviewProps) => {
+  defaultLanguage,
+}: Readonly<TemplateContainerWithPreviewProps>) => {
   const { t } = useTranslation();
   const initialTemplate = customSurveyTemplate(t);
   const [activeTemplate, setActiveTemplate] = useState<TTemplate>(initialTemplate);
@@ -55,7 +56,7 @@ export const TemplateContainerWithPreview = ({
           <TemplateList
             workspaceId={workspace.id}
             workspace={workspace}
-            userId={userId}
+            defaultLanguage={defaultLanguage}
             templateSearch={templateSearch ?? ""}
             onTemplateClick={(template) => {
               setActiveElementId(template.preset.blocks[0]?.elements[0]?.id || "");

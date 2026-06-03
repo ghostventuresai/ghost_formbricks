@@ -12,9 +12,21 @@ import {
 } from "@/app/lib/survey-block-builder";
 import { getDefaultEndingCard } from "@/app/lib/survey-builder";
 
+const XM_DEFAULT_TEMPLATE_ID = "xm-default";
+
+export const XM_TEMPLATE_IDS = {
+  nps: "xm-nps",
+  starRating: "xm-star-rating",
+  csat: "xm-csat",
+  ces: "xm-ces",
+  smileys: "xm-smileys",
+  enps: "xm-enps",
+} as const;
+
 export const getXMSurveyDefault = (t: TFunction): TXMTemplate => {
   try {
     return {
+      id: XM_DEFAULT_TEMPLATE_ID,
       name: "",
       endings: [getDefaultEndingCard([], t)],
       blocks: [],
@@ -31,6 +43,7 @@ export const getXMSurveyDefault = (t: TFunction): TXMTemplate => {
 const npsSurvey = (t: TFunction): TXMTemplate => {
   return {
     ...getXMSurveyDefault(t),
+    id: XM_TEMPLATE_IDS.nps,
     name: t("templates.nps_survey_name"),
     blocks: [
       buildBlock({
@@ -79,6 +92,7 @@ const starRatingSurvey = (t: TFunction): TXMTemplate => {
 
   return {
     ...defaultSurvey,
+    id: XM_TEMPLATE_IDS.starRating,
     name: t("templates.star_rating_survey_name"),
     blocks: [
       buildBlock({
@@ -169,6 +183,7 @@ const csatSurvey = (t: TFunction): TXMTemplate => {
 
   return {
     ...defaultSurvey,
+    id: XM_TEMPLATE_IDS.csat,
     name: t("templates.csat_survey_name"),
     blocks: [
       buildBlock({
@@ -251,6 +266,7 @@ const csatSurvey = (t: TFunction): TXMTemplate => {
 const cessSurvey = (t: TFunction): TXMTemplate => {
   return {
     ...getXMSurveyDefault(t),
+    id: XM_TEMPLATE_IDS.ces,
     name: t("templates.cess_survey_name"),
     blocks: [
       buildBlock({
@@ -290,6 +306,7 @@ const smileysRatingSurvey = (t: TFunction): TXMTemplate => {
 
   return {
     ...defaultSurvey,
+    id: XM_TEMPLATE_IDS.smileys,
     name: t("templates.smileys_survey_name"),
     blocks: [
       buildBlock({
@@ -376,6 +393,7 @@ const smileysRatingSurvey = (t: TFunction): TXMTemplate => {
 const enpsSurvey = (t: TFunction): TXMTemplate => {
   return {
     ...getXMSurveyDefault(t),
+    id: XM_TEMPLATE_IDS.enps,
     name: t("templates.enps_survey_name"),
     blocks: [
       buildBlock({
@@ -431,4 +449,12 @@ export const getXMTemplates = (t: TFunction): TXMTemplate[] => {
     logger.error(error, "Unable to load XM templates, returning empty array");
     return []; // Return an empty array or handle as needed
   }
+};
+
+export const getXMTemplateById = (templateId: string, t: TFunction): TXMTemplate | null => {
+  if (templateId === XM_DEFAULT_TEMPLATE_ID) {
+    return getXMSurveyDefault(t);
+  }
+
+  return getXMTemplates(t).find((template) => template.id === templateId) ?? null;
 };
