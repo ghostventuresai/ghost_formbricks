@@ -5,51 +5,61 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import type { TTemplate } from "@formbricks/types/templates";
+import type { TUserLocale } from "@formbricks/types/user";
 import { OnboardingOptionsContainer } from "@/app/(app)/(onboarding)/organizations/components/OnboardingOptionsContainer";
 import { getXMTemplates } from "@/app/(app)/(onboarding)/workspaces/[workspaceId]/xm-templates/lib/xm-templates";
-import { getFormattedErrorMessage } from "@/lib/utils/helper";
-import { createSurveyAction } from "@/modules/survey/components/template-list/actions";
+import { getDefaultSurveyPreset } from "@/app/lib/survey-builder";
+import { getV3ApiErrorMessage } from "@/modules/api/lib/v3-client";
+import { createSurveyFromTemplate } from "@/modules/survey/components/template-list/lib/v3-template-client";
 
 interface XMTemplateListProps {
   workspaceId: string;
+  defaultLanguage: TUserLocale;
 }
 
-export const XMTemplateList = ({ workspaceId }: Readonly<XMTemplateListProps>) => {
+export const XMTemplateList = ({ workspaceId, defaultLanguage }: Readonly<XMTemplateListProps>) => {
   const [activeTemplateId, setActiveTemplateId] = useState<number | null>(null);
   const { t } = useTranslation();
   const router = useRouter();
 
-  const createSurvey = async (templateId: string) => {
+  const createSurvey = async (template: TTemplate) => {
     try {
-      const createSurveyResponse = await createSurveyAction({
+      const survey = await createSurveyFromTemplate({
+        template,
         workspaceId,
-        templateId,
         surveyType: "link",
+        defaultLanguage,
       });
 
-      if (createSurveyResponse?.data) {
-        router.push(`/workspaces/${workspaceId}/surveys/${createSurveyResponse.data.id}/edit?mode=cx`);
-      } else {
-        const errorMessage =
-          getFormattedErrorMessage(createSurveyResponse ?? {}) ||
-          t("common.something_went_wrong_please_try_again");
-        toast.error(errorMessage);
-      }
+      router.push(`/workspaces/${workspaceId}/surveys/${survey.id}/edit?mode=cx`);
     } catch (error) {
-      const errorMessage =
-        error instanceof Error && error.message
-          ? error.message
-          : t("common.something_went_wrong_please_try_again");
-      toast.error(errorMessage);
+      toast.error(getV3ApiErrorMessage(error, t("common.something_went_wrong_please_try_again")));
     } finally {
       setActiveTemplateId(null);
     }
   };
 
+  const getTemplate = (templateIdx: number): TTemplate => {
+    const template = getXMTemplates(t)[templateIdx];
+    const defaultPreset = getDefaultSurveyPreset(t);
+
+    return {
+      id: template.id,
+      name: template.name,
+      description: "",
+      preset: {
+        ...defaultPreset,
+        name: template.name,
+        blocks: template.blocks,
+        endings: template.endings,
+      },
+    };
+  };
+
   const handleTemplateClick = (templateIdx: number) => {
     setActiveTemplateId(templateIdx);
-    const template = getXMTemplates(t)[templateIdx];
-    createSurvey(template.id);
+    void createSurvey(getTemplate(templateIdx));
   };
 
   const XMTemplateOptions = [

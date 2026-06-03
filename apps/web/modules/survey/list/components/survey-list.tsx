@@ -146,6 +146,7 @@ export const SurveysList = ({
         workspace={workspace}
         isTemplatePage={false}
         publicDomain={publicDomain}
+        defaultLanguage={locale}
       />
     );
   }

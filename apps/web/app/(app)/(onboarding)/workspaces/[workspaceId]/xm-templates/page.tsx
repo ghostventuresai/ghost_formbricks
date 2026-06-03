@@ -3,6 +3,8 @@ import { getServerSession } from "next-auth";
 import Link from "next/link";
 import { AuthenticationError, ResourceNotFoundError } from "@formbricks/types/errors";
 import { XMTemplateList } from "@/app/(app)/(onboarding)/workspaces/[workspaceId]/xm-templates/components/XMTemplateList";
+import { DEFAULT_LOCALE } from "@/lib/constants";
+import { getUser } from "@/lib/user/service";
 import { getUserWorkspaces, getWorkspace } from "@/lib/workspace/service";
 import { getTranslate } from "@/lingodotdev/server";
 import { authOptions } from "@/modules/auth/lib/authOptions";
@@ -20,7 +22,12 @@ const Page = async (props: XMTemplatePageProps) => {
   const session = await getServerSession(authOptions);
   const t = await getTranslate();
 
-  if (!session) {
+  if (!session?.user?.id) {
+    throw new AuthenticationError(t("common.not_authenticated"));
+  }
+
+  const user = await getUser(session.user.id);
+  if (!user) {
     throw new AuthenticationError(t("common.not_authenticated"));
   }
 
@@ -34,7 +41,7 @@ const Page = async (props: XMTemplatePageProps) => {
   return (
     <div className="flex min-h-full min-w-full flex-col items-center justify-center gap-y-12">
       <Header title={t("workspace.xm-templates.headline")} />
-      <XMTemplateList workspaceId={params.workspaceId} />
+      <XMTemplateList workspaceId={params.workspaceId} defaultLanguage={user.locale ?? DEFAULT_LOCALE} />
       {workspaces.length >= 2 && (
         <Button
           className="absolute right-5 top-5 !mt-0 text-slate-500 hover:text-slate-700"
