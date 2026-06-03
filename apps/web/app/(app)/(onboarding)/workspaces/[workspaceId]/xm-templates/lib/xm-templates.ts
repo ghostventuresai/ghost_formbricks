@@ -12,6 +12,8 @@ import {
 } from "@/app/lib/survey-block-builder";
 import { getDefaultEndingCard } from "@/app/lib/survey-builder";
 
+const XM_DEFAULT_TEMPLATE_ID = "xm-default";
+
 export const XM_TEMPLATE_IDS = {
   nps: "xm-nps",
   starRating: "xm-star-rating",
@@ -24,7 +26,7 @@ export const XM_TEMPLATE_IDS = {
 export const getXMSurveyDefault = (t: TFunction): TXMTemplate => {
   try {
     return {
-      id: "xm-default",
+      id: XM_DEFAULT_TEMPLATE_ID,
       name: "",
       endings: [getDefaultEndingCard([], t)],
       blocks: [],
@@ -450,5 +452,9 @@ export const getXMTemplates = (t: TFunction): TXMTemplate[] => {
 };
 
 export const getXMTemplateById = (templateId: string, t: TFunction): TXMTemplate | null => {
+  if (templateId === XM_DEFAULT_TEMPLATE_ID) {
+    return getXMSurveyDefault(t);
+  }
+
   return getXMTemplates(t).find((template) => template.id === templateId) ?? null;
 };

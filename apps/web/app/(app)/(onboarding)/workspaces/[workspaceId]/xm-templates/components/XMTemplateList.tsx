@@ -41,7 +41,13 @@ export const XMTemplateList = ({ workspaceId, defaultLanguage }: Readonly<XMTemp
   };
 
   const getTemplate = (templateIdx: number): TTemplate => {
-    const template = getXMTemplates(t)[templateIdx];
+    const templates = getXMTemplates(t);
+    const template = templates[templateIdx];
+
+    if (!template) {
+      throw new Error(`XM template at index ${templateIdx} is not available`);
+    }
+
     const defaultPreset = getDefaultSurveyPreset(t);
 
     return {
@@ -59,7 +65,13 @@ export const XMTemplateList = ({ workspaceId, defaultLanguage }: Readonly<XMTemp
 
   const handleTemplateClick = (templateIdx: number) => {
     setActiveTemplateId(templateIdx);
-    void createSurvey(getTemplate(templateIdx));
+
+    try {
+      void createSurvey(getTemplate(templateIdx));
+    } catch {
+      setActiveTemplateId(null);
+      toast.error(t("common.something_went_wrong_please_try_again"));
+    }
   };
 
   const XMTemplateOptions = [

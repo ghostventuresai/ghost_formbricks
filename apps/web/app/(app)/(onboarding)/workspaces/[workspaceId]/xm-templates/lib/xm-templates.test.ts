@@ -52,6 +52,14 @@ describe("xm-templates", () => {
     expect(getXMTemplateById("missing-template", tMock)).toBeNull();
   });
 
+  test("getXMTemplateById resolves the default template id", () => {
+    const tMock = vi.fn((key: string) => key) as unknown as TFunction;
+    const result = getXMTemplateById("xm-default", tMock);
+
+    expect(result?.id).toBe("xm-default");
+    expect(result?.blocks).toEqual([]);
+  });
+
   test("getXMTemplates handles errors gracefully", async () => {
     const tMock = vi.fn(() => {
       throw new Error("Test error");
