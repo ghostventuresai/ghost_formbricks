@@ -41,13 +41,7 @@ export const XMTemplateList = ({ workspaceId, defaultLanguage }: Readonly<XMTemp
 
   const handleTemplateClick = (templateIdx: number, templateId: string) => {
     setActiveTemplateId(templateIdx);
-
-    try {
-      void createSurvey(templateId);
-    } catch {
-      setActiveTemplateId(null);
-      toast.error(t("common.something_went_wrong_please_try_again"));
-    }
+    void createSurvey(templateId);
   };
 
   const XMTemplateOptions = [
