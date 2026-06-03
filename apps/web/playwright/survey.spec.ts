@@ -4,6 +4,7 @@ import { test } from "./lib/fixtures";
 import * as helper from "./utils/helper";
 import {
   createSurvey,
+  createSurveyFromScratch,
   createSurveyWithLogic,
   isWorkspaceStorageConfigured,
   uploadImageChoicesForPictureSelection,
@@ -303,8 +304,7 @@ test.describe("Multi Language Survey Create", async () => {
 
     // Create survey and add all questions in English (default language)
     await page.goto(`/workspaces/${workspaceId}/surveys`);
-    await page.getByText("Start from scratch").click();
-    await page.getByRole("button", { name: "Create survey", exact: true }).click();
+    await createSurveyFromScratch(page);
 
     // Enable welcome card
     await page.locator("#welcome-toggle").click();

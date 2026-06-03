@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { test } from "./lib/fixtures";
+import { createSurveyFromScratch } from "./utils/helper";
 
 test.describe("Survey Styling", async () => {
   // Shared Helpers
@@ -305,10 +306,7 @@ test.describe("Survey Styling", async () => {
     await user.login();
     await page.waitForURL(/\/workspaces\/[^/]+\/surveys/);
 
-    // Create a new survey
-    await page.getByText("Start from scratch").click();
-    await page.getByRole("button", { name: "Create survey", exact: true }).click();
-    await page.waitForURL(/\/workspaces\/[^/]+\/surveys\/[^/]+\/edit$/);
+    await createSurveyFromScratch(page);
 
     // Ensure Welcome Card is active so we can see it
     await page.locator("p", { hasText: "Welcome card" }).first().click({ force: true });

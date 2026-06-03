@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test";
 import { test } from "./lib/fixtures";
+import { createXMTemplateSurvey } from "./utils/helper";
 import { organizations } from "./utils/mock";
 
 const { workspaceName } = organizations.onboarding[0];
@@ -54,9 +55,7 @@ test.describe("CX Onboarding", async () => {
     await page.getByPlaceholder("e.g. Formbricks").fill(workspaceName);
     await page.locator("#form-next-button").click();
 
-    await page.getByRole("button", { name: "NPS Implement proven best" }).click();
-
-    await page.waitForURL(/\/workspaces\/[^/]+\/surveys\/[^/]+\/edit(\?.*)mode=cx$/);
+    await createXMTemplateSurvey(page, /NPS Implement proven best/);
     await page.getByRole("button", { name: "Save & Close" }).click();
 
     await page.waitForURL(/\/workspaces\/[^/]+\/surveys\/[^/]+\/summary(\?.*)?$/);
